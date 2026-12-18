@@ -72,6 +72,13 @@ Compilation
 !gcc -fopenmp matrix_add.c -o matrix_add
 Execution
 !./matrix_add
+Conclusion
+The vector addition operation was successfully parallelized using OpenMP. The loop
+iterations were distributed among multiple threads using parallel for, demonstrating the basic
+concept of workload distribution in shared-memory parallel computing.
+Matrix addition was successfully parallelized using OpenMP. The collapse(2) clause allowed
+the nested loops to be treated as a single iteration space, improving workload distribution
+among threads.
 
 
 %%writefile openmp_controlled.c
@@ -128,7 +135,13 @@ printf("Thread %d prints: %c\n", tid, word[i]);
 }
 return 0;
 }
-
+Conclusion
+In this experiment, students learned the fundamentals of OpenMP-based parallel programming using
+C. They successfully created parallel regions, identified thread IDs, controlled the number of threads
+using both OpenMP functions and environment variables, and observed how tasks are distributed
+among multiple threads. The experiments demonstrated the basic principles of shared-memory
+parallelism and provided a foundation for developing efficient parallel applications for multicore
+processors.
 
 !nproc
 
@@ -149,3 +162,18 @@ int main() {
  std::cout << "--- Parallel Region Ended ---\n";
  return 0;
 }
+Output Explanation & Analysis
+1. Implicit Thread Counting: Notice that we never specified a number like 2 or
+4 anywhere in our source code. OpenMP automatically checked the system
+configuration, saw that the Google Colab container has 2 CPU cores, and
+spun up exactly 2 threads to maximize computing power.
+NAME: APURVA C. DOD ROLL NO.: 14 BRANCH: IT SUBJECT: HPC
+2. Race Conditions for Console Output: The output shows Thread 1 printing
+before Thread 0. This happens because threads are entirely independent. The
+moment the parallel block starts, Thread 1 happens to finish setting up and
+grabbing control of the standard output stream (std::cout) a fraction of a
+microsecond faster than Thread 0.
+3. Non-Determinism: If you run the !./hello_openmp command 5 or 10 times
+consecutively, the order will randomly shift between 1 then 0 and 0 then 1.
+This illustrates non-deterministic execution, which is a fundamental
+characteristic of parallel and distributed computing systems.
